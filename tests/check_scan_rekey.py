@@ -31,7 +31,7 @@ struct RTW88IEEE80211{
  unsigned _scanGeneration=1,_bssCount=0,_lastScanCacheCount=0,homeRestores=0,psClears=0;
  bool _roamScanActive=false,_roamScanWorkerPending=false,_manualScanOnHomeChannel=false;
  bool _powered=true,_awdlReceiveMode=false;unsigned _awdlChannel=0;
- unsigned _roamScanResult=0,_manualScanChannelCount=0;uint64_t _roamScanCompletedMs=0;
+ unsigned _roamScanResult=0,_manualScanChannelCount=0,_scanDirectSsidCount=0;uint64_t _roamScanCompletedMs=0;
  bool roamScanActive()const{return _roamScanActive;}
  void restoreConnectedChannel(){++homeRestores;}void txNullFunc(bool ps){assert(!ps);++psClears;}
  int setAWDLChannel(unsigned){return 0;}int setAWDLReceiveMode(bool){return 0;}

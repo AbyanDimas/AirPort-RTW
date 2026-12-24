@@ -125,6 +125,9 @@ struct RTW88IEEE80211{
  char _deferredSSID[33]={},_deferredPassword[64]={};uint8_t _deferredPMK[32]={},_deferredBSSID[6]={};
  RTW88AssocWire::StationAddress _deferredStationAddress;
  bool _saeMode=false,_enterprise=false,_externalSupplicant=false,_pmkProvided=false,_wpa2=true,_curBssTim=false;
+ bool _hiddenProbeAttempted=false;
+ unsigned directedScans=0;
+ IOReturn cmdScanDirected(const char(*)[33],const uint8_t*,uint32_t){++directedScans;return kIOReturnBusy;}
  bool abortOK=true;unsigned _manualScanChannelCount=0,_authAttempts=0,_deauthReason=0,_assocAID=0,_connChanWidth=20,_scanGeneration=7;
  int _state=RTW88_STATE_IDLE,_scanReturnState=RTW88_STATE_IDLE,_rssi=-50;
  uint8_t _macAddr[6]={2,1,2,3,4,5},_pmk[32]={},_assocRsnIE[258]={};uint16_t _assocRsnIELen=0;

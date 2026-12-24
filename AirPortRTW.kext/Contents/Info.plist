@@ -103,6 +103,12 @@
 			<string>IOPCIDevice</string>
 			<key>IOPCIMatch</key>
 			<string>0xC82210EC 0xC82F10EC</string>
+			<key>RoamingAssistEnabled</key>
+			<true/>
+			<key>RoamingSwitchEnabled</key>
+			<true/>
+			<key>RoamingAutoEnabled</key>
+			<true/>
 		</dict>
 		<key>AirPortRTW_8821CE</key>
 		<dict>

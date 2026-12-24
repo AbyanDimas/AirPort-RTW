@@ -581,8 +581,20 @@ SInt32 AirPortRTW::handleAWDLVirtualRequest(UInt request_type, int request_numbe
         break;
     }
 
-    IOLog("AirPortRTW: VIF selector=%d unsupported (ABI/transport not implemented)\n",
-          request_number);
+    static uint64_t sLoggedSelectors[4] = {};
+    static uint32_t sLoggedHighSelector = 0;
+    const unsigned sel = static_cast<unsigned>(request_number);
+    bool shouldLog = false;
+    if (sel < 256U) {
+        const uint64_t bit = 1ULL << (sel & 63U);
+        shouldLog = ((__atomic_fetch_or(&sLoggedSelectors[sel >> 6], bit, __ATOMIC_RELAXED) & bit) == 0);
+    } else {
+        shouldLog = (__atomic_exchange_n(&sLoggedHighSelector, 1U, __ATOMIC_RELAXED) == 0);
+    }
+    if (shouldLog) {
+        IOLog("AirPortRTW: VIF selector=%d unsupported (ABI/transport not implemented; further repeats suppressed)\n",
+              request_number);
+    }
     return kIOReturnUnsupported;
 }
 
